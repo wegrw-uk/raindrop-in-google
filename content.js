@@ -140,6 +140,9 @@
     panel.classList.add("rd-float");
     panel.style.width = S.width + "px";
     panel.style.maxHeight = S.maxHeight + "vh";
+    // Sit above Google's sticky header so the panel can be dragged at the top of the page.
+    // Popups are handled by auto-hide; without it, stay low so popups draw on top.
+    panel.style.zIndex = S.autoHide ? "2147483000" : "1";
     document.body.appendChild(panel);
 
     // Floating, draggable, minimisable; position and state remembered.
