@@ -4,7 +4,7 @@ A Chrome extension that shows matching bookmarks from your [Raindrop.io](https:/
 
 > Not affiliated with or endorsed by Raindrop.io.
 
-![The Raindrop panel on a Google search for "philosophy", with collection filters, thumbnails and bookmark actions](docs/images/panel.png)
+![The Raindrop panel on a Google search for "cli tools", with collection filters, thumbnails and bookmark actions](docs/images/panel.png)
 
 ## Features
 
