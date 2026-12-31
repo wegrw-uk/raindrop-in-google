@@ -61,3 +61,6 @@ html[data-rd-theme="light"] #rd-panel .rd-snip,html[data-rd-theme="light"] #rd-p
 .rd-save-wrap .rd-save.rd-saved{color:#188038;border-color:#ceead6}
 @media (prefers-color-scheme: dark){.rd-save-wrap .rd-save{border-color:#5f6368;color:#8ab4f8}.rd-save-wrap .rd-save.rd-saved{color:#81c995;border-color:#2d4a37}}
 html[data-rd-theme="dark"] .rd-save-wrap .rd-save{border-color:#5f6368;color:#8ab4f8}
+
+#rd-panel .rd-tagform[hidden]{display:none!important}
+

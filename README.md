@@ -4,6 +4,8 @@ A Chrome extension that shows matching bookmarks from your [Raindrop.io](https:/
 
 > Not affiliated with or endorsed by Raindrop.io.
 
+![The Raindrop panel on a Google search for "philosophy", with collection filters, thumbnails and bookmark actions](docs/images/panel.png)
+
 ## Features
 
 - **Your bookmarks next to Google results.** A floating panel shows the Raindrop bookmarks that best match your search.
@@ -64,6 +66,8 @@ A test token gives full access to your own account only. Keep it private and don
 | Save a Google result | **+ Save to Raindrop** under the result |
 
 ## Settings
+
+<p align="center"><img src="docs/images/settings.png" alt="The settings page" width="520"></p>
 
 | Setting | Default | Notes |
 | --- | --- | --- |
