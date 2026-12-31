@@ -37,7 +37,7 @@ The extension isn't on the Chrome Web Store, so install it unpacked:
 3. Click **Load unpacked** and select the repository folder.
 4. Optional: pin the extension from Chrome's puzzle-piece menu.
 
-It also works in other Chromium browsers (Edge, Brave, Arc) through their extensions pages.
+It should also work in other Chromium-based browsers; see [Browser compatibility](#browser-compatibility).
 
 ## Setup
 
@@ -84,6 +84,34 @@ A test token gives full access to your own account only. Keep it private and don
 Built in: google.com, .co.uk, .ie, .ca, .com.au, .de, .fr, .es, .it and .nl.
 
 To add another (for example `google.co.jp`), open the extension's settings, go to **Google domains**, type the domain and click **Add**. Chrome asks you to allow access to that site, and the extension works there as soon as you refresh Google. Click **Remove** to take a domain off the list and withdraw the permission.
+
+## Browser compatibility
+
+The extension uses Manifest V3 and only standard extension features, so it should run in any up-to-date Chromium-based browser. Install it the same way in each: turn on Developer mode on the extensions page, then click **Load unpacked**. Only Chrome has been tested; the notes below are expected behaviour.
+
+| Browser | Status | Notes |
+| --- | --- | --- |
+| Google Chrome | Primary target | Built and tested here |
+| Microsoft Edge | Should work | Use `edge://extensions` (Developer mode switch is in the left sidebar). It only runs on Google, not Bing. |
+| Brave | Should work | Brave Shields may block some thumbnail images |
+| Vivaldi | Should work | |
+| Arc | Should work | Uses the standard Chrome extensions page |
+| Opera | Extra step | On the extension's details page, turn on **Allow access to search page results**. The settings link to the shortcut page may not open; set the shortcut from Opera's extensions page instead. |
+| Firefox, Safari | Not supported | Different extension systems; see below |
+
+Your token and settings sync with your browser's own sync. Where that isn't available, enter the token on each device.
+
+### Porting and forking
+
+The code is small, dependency-free and has no build step, so it's a good starting point for your own version:
+
+- **Firefox:** Firefox supports Manifest V3. A port mainly needs:
+  - a `browser_specific_settings.gecko.id` in `manifest.json`
+  - `background.scripts` in place of `background.service_worker`
+  - checks that `chrome.storage.session` and `chrome.scripting.registerContentScripts` behave as expected
+- **Safari:** Safari needs Apple's Safari Web Extension converter (`xcrun safari-web-extension-converter`) and Xcode.
+- **Other search engines:** adapt the content-script `matches` in `manifest.json` and the result selectors in `content.js` (`#search a:has(h3)`).
+- **Other bookmark services:** all API calls are in `background.js` (`rdSearch`, `api`, `checkSaved`, `getCollections`). Swap these, and keep the same message shapes so the panel keeps working.
 
 ## How it works
 
