@@ -154,7 +154,7 @@ Everything runs in your browser. Your token and settings are stored in Chrome's 
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Ideas and planned improvements are in [ROADMAP.md](ROADMAP.md).
 
 ## License
 
