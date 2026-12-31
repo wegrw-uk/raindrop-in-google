@@ -1,4 +1,6 @@
 (async () => {
+  if (window.__rdLoaded) return;   // never run twice on the same page
+  window.__rdLoaded = true;
   const S = { startMin: false, autoHide: true, showCovers: true, showSaveButtons: true, theme: "auto",
     width: 360, maxHeight: 70, ...(await chrome.storage.sync.get(null)) };
   if (S.theme !== "auto") document.documentElement.dataset.rdTheme = S.theme;
@@ -134,6 +136,7 @@
       });
     }
 
+    document.querySelectorAll("#rd-panel").forEach(p => p.remove());
     panel.classList.add("rd-float");
     panel.style.width = S.width + "px";
     panel.style.maxHeight = S.maxHeight + "vh";
@@ -158,13 +161,14 @@
     panel.querySelector(".rd-min").onclick = () => { setMin(!panel.classList.contains("rd-minimised")); saveState(); };
     const hd = panel.querySelector(".rd-head");
     hd.addEventListener("pointerdown", e => {
-      if (e.target.closest("a, button")) return;
+      if (e.button !== 0 || e.target.closest("a, button")) return;
+      e.preventDefault();
       const r = panel.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-      hd.setPointerCapture(e.pointerId); panel.classList.add("rd-dragging");
+      panel.classList.add("rd-dragging");
       const move = ev => { panel.style.right = "auto"; panel.style.left = (ev.clientX - dx) + "px"; panel.style.top = (ev.clientY - dy) + "px"; };
-      const up = () => { hd.removeEventListener("pointermove", move); hd.removeEventListener("pointerup", up);
+      const up = () => { removeEventListener("pointermove", move, true); removeEventListener("pointerup", up, true); removeEventListener("pointercancel", up, true);
         panel.classList.remove("rd-dragging"); clamp(); saveState(); };
-      hd.addEventListener("pointermove", move); hd.addEventListener("pointerup", up);
+      addEventListener("pointermove", move, true); addEventListener("pointerup", up, true); addEventListener("pointercancel", up, true);
     });
     hd.addEventListener("dblclick", e => { if (e.target.closest("a, button")) return;
       panel.style.left = panel.style.top = panel.style.right = ""; saveState(); });

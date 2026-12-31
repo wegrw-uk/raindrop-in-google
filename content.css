@@ -64,3 +64,4 @@ html[data-rd-theme="dark"] .rd-save-wrap .rd-save{border-color:#5f6368;color:#8a
 
 #rd-panel .rd-tagform[hidden]{display:none!important}
 
+#rd-panel .rd-head{touch-action:none}
