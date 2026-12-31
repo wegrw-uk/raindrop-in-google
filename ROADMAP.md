@@ -42,12 +42,6 @@ Firefox supports Manifest V3. Likely changes:
 - Let users adjust the ranking (how much tag, title, domain and recency matches count) from Settings.
 - Show more matches than the panel's limit with a "Show more" link inside the panel.
 
-## Making the GitHub repository public
-
-### Upload the social preview image
-GitHub only lets you set a social preview image on public repositories, so this waits until the repository goes public. The image is ready at [`docs/images/social-preview.png`](docs/images/social-preview.png): 1280×640 pixels and under 1 MB.
-
-To upload it: on GitHub, open **Settings → General → Social preview → Edit → Upload an image...**. See [GitHub's guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview).
 ## Publishing (only if listing on the Chrome Web Store)
 
 ### Narrower optional host permission
