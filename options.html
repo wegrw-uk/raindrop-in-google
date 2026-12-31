@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Raindrop in Google – Settings</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:620px;margin:32px auto;padding:0 16px;color:#202124}
+  h1{font-size:22px} h2{font-size:15px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid #e0e0e0}
+  label{display:block;margin:10px 0}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .hint{font-size:12px;color:#5f6368;margin-top:2px}
+  input[type=text],input[type=password],input[type=number],select{padding:6px;font-size:14px}
+  input[type=password]{width:100%;box-sizing:border-box}
+  input[type=number]{width:80px}
+  button{padding:6px 14px;font-size:14px;cursor:pointer}
+  #status{margin-left:10px;color:#188038}
+  .bar{position:sticky;bottom:0;background:#fff;padding:12px 0;border-top:1px solid #e0e0e0;margin-top:28px}
+  @media (prefers-color-scheme: dark){body{background:#202124;color:#e8eaed}.bar{background:#202124}.hint{color:#9aa0a6}h2{border-color:#3c4043}a{color:#8ab4f8}}
+</style></head>
+<body>
+<h1>Raindrop in Google</h1>
+
+<h2>Account</h2>
+<label>Test token
+  <input id="token" type="password" autocomplete="off">
+  <div class="hint">Create one at <a href="https://app.raindrop.io/settings/integrations" target="_blank">Raindrop Settings → Integrations</a>: Create new app, then "Create test token".</div>
+</label>
+<button id="test" type="button">Test connection</button> <span id="testResult" class="hint"></span>
+
+<h2>Search</h2>
+<label class="row">Results to show <input id="limit" type="number" min="1" max="25"></label>
+<label class="row">Search mode
+  <select id="mode">
+    <option value="smart">Smart: all words, then fill with any-word matches</option>
+    <option value="strict">Strict: all words only</option>
+    <option value="info">Title &amp; description only</option>
+  </select>
+</label>
+<label class="row">Cache results for (minutes) <input id="cacheMin" type="number" min="0" max="60"></label>
+<div class="hint">0 turns caching off. Higher values mean fewer requests to Raindrop.</div>
+
+<h2>Saving</h2>
+<label class="row"><span>Show "Save to Raindrop" buttons on Google results</span><input id="showSaveButtons" type="checkbox"></label>
+<label class="row">Save new bookmarks to <select id="saveCollection"><option value="-1">Unsorted</option></select></label>
+
+<h2>Panel</h2>
+<label class="row"><span>Start minimised</span><input id="startMin" type="checkbox"></label>
+<label class="row"><span>Hide while Google popups are open</span><input id="autoHide" type="checkbox"></label>
+<label class="row"><span>Show thumbnails</span><input id="showCovers" type="checkbox"></label>
+<label class="row">Theme <select id="theme"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label class="row">Default width (px) <input id="width" type="number" min="240" max="900"></label>
+<label class="row">Maximum height (% of window) <input id="maxHeight" type="number" min="20" max="95"></label>
+<div class="hint">You can also drag the panel's bottom-right corner to resize it; that size is remembered.</div>
+<p><button id="resetPos" type="button">Reset panel position &amp; size</button></p>
+
+<h2>Keyboard shortcut</h2>
+<p>Show / hide the panel: <b id="shortcut">not set</b>
+  <br><a href="#" id="shortcuts">Change in Chrome's shortcut settings</a></p>
+
+<div class="bar"><button id="save">Save</button><span id="status"></span></div>
+<script src="options.js"></script>
+</body></html>

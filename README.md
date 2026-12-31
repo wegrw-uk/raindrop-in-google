@@ -1,0 +1,126 @@
+# Raindrop in Google
+
+A Chrome extension that shows matching bookmarks from your [Raindrop.io](https://raindrop.io) library in a floating panel on Google search results, so you can see what you've already saved and act on it without leaving the page.
+
+> Not affiliated with or endorsed by Raindrop.io.
+
+## Features
+
+- **Your bookmarks next to Google results.** A floating panel shows the Raindrop bookmarks that best match your search.
+- **Smart search.** Filler words are dropped, every word is tried first, then any-word matches fill the gaps. Results are re-ranked by tag, title, domain and note/highlight matches, combined with Raindrop's own relevance (which, on Pro, includes full-text and meaning-based search).
+- **Search operators.** Quoted phrases (`"css grid"`) and exclusions (`-superman`) are passed through to Raindrop.
+- **Rich results.** Thumbnails, collection names, an important marker (★), and matching highlights or notes.
+- **Collection filters.** Narrow the panel to one collection with a click.
+- **Act from Google.**
+  - Add or remove the important marker, edit tags, or move a bookmark to Trash.
+  - Open any bookmark's edit view in Raindrop.
+  - Use "Save to Raindrop" buttons on Google's results; links you've already saved show "Saved".
+- **Floating panel you control.**
+  - Drag it, resize it from the corner, minimise or hide it.
+  - Position and size are remembered.
+  - It hides automatically while Google popups (like "About this result") are open.
+- **Keyboard shortcut.** `Alt+Shift+R` shows or hides the panel; you can change it in Chrome.
+- **Settings.**
+  - Search mode, result count and cache duration.
+  - Which collection new bookmarks are saved to, and whether save buttons appear.
+  - Theme, thumbnails, start-minimised, and default panel size.
+
+## Installation
+
+The extension isn't on the Chrome Web Store, so install it unpacked:
+
+1. Download or clone this repository.
+   ```
+   git clone https://github.com/<your-username>/raindrop-google-search.git
+   ```
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and select the repository folder.
+4. Optional: pin the extension from Chrome's puzzle-piece menu.
+
+It also works in other Chromium browsers (Edge, Brave, Arc) through their extensions pages.
+
+## Setup
+
+1. Go to [Raindrop Settings → Integrations](https://app.raindrop.io/settings/integrations).
+2. Under **For Developers**, click **Create new app** and give it any name.
+3. Open the app and click **Create test token**. Copy the token.
+4. Click the extension's icon to open its settings, paste the token, and click **Test connection**.
+5. Click **Save**, then search on Google.
+
+A test token gives full access to your own account only. Keep it private and don't commit it anywhere.
+
+## Usage
+
+| Action | How |
+| --- | --- |
+| Move the panel | Drag its header |
+| Reset position | Double-click the header, or use **Reset panel position & size** in settings |
+| Resize | Drag the bottom-right corner |
+| Minimise / expand | The `–` / `+` button |
+| Hide / show | The `×` button, or `Alt+Shift+R` |
+| Filter by collection | Click a collection button at the top of the panel |
+| Edit tags | **Tags**, type comma-separated tags, then **Save** |
+| Remove a bookmark | **Trash** (it moves to Raindrop's Trash and can be restored) |
+| Save a Google result | **+ Save to Raindrop** under the result |
+
+## Settings
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| Results to show | 5 | Per collection filter |
+| Search mode | Smart | Smart, Strict (all words only), or Title & description only |
+| Cache results | 5 min | `0` disables caching |
+| Save buttons on Google results | On | |
+| Save new bookmarks to | Unsorted | Any of your collections |
+| Start minimised | Off | |
+| Hide while Google popups are open | On | |
+| Show thumbnails | On | |
+| Theme | Match system | Light or Dark |
+| Default width / max height | 360 px / 70% | |
+
+## Supported Google domains
+
+google.com, .co.uk, .ie, .ca, .com.au, .de, .fr, .es, .it and .nl. To add another, extend `content_scripts.matches` in `manifest.json` and reload the extension.
+
+## How it works
+
+```
+manifest.json   Extension config (Manifest V3)
+background.js   Service worker: Raindrop API calls, ranking, caching, save/update/trash
+content.js      Runs on Google: renders the panel and save buttons
+content.css     Panel styling (light/dark)
+options.html/js Settings page
+```
+
+- The content script sends your search to the background service worker. The service worker queries the [Raindrop REST API](https://developer.raindrop.io), ranks the results, and sends them back.
+- Results and "already saved" checks are cached in session storage, for 5 minutes by default.
+- Collection names are cached for an hour.
+- Any change you make (save, edit, trash) clears the cache.
+
+### Rate limits
+
+Raindrop allows about 120 API requests per minute. A typical search uses 1 to 6 requests, plus about one request per Google result when some links are already saved. Caching keeps normal use well under the limit.
+
+## Privacy
+
+Everything runs in your browser. Your token and settings are stored in Chrome's extension storage. Data is sent only to `api.raindrop.io`. See [PRIVACY.md](PRIVACY.md).
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| "Add your Raindrop token" | Add a token in settings and save |
+| `Raindrop error: HTTP 401` | Token is wrong or revoked; create a new one |
+| `HTTP 429` | Rate limit reached; wait a minute or increase the cache duration |
+| No panel appears | Nothing matched, or the panel is hidden (press `Alt+Shift+R`) |
+| Panel is off-screen or oversized | **Reset panel position & size** in settings |
+| Shortcut does nothing | Another extension may use it; change it at `chrome://extensions/shortcuts` |
+| Save buttons missing or misplaced | Google may have changed its page layout; please open an issue |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
