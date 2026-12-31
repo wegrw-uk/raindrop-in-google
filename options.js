@@ -61,7 +61,7 @@ $("save").onclick = () => {
 
 // ---- Extra Google domains ----
 const BUILT_IN = chrome.runtime.getManifest().content_scripts[0].matches.map(u => u.replace(/^https:\/\/www\./, "").replace(/\/search\*$/, ""));
-$("builtIn").textContent = BUILT_IN.join(", ");
+BUILT_IN.forEach(d => { const s = document.createElement("span"); s.className = "chip"; s.textContent = d; $("builtIn").appendChild(s); });
 const originsFor = d => [`https://www.${d}/*`, `https://${d}/*`];
 const normalise = s => s.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[\/?#]/)[0];
 const flash = t => { $("status").textContent = t; setTimeout(() => $("status").textContent = "", 2500); };
