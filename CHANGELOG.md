@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1
+### Changed
+- Your Raindrop token is now stored only on this device instead of being synced. Existing tokens move over automatically.
+- Requires Chrome 105 or later.
+### Fixed
+- Open Google tabs no longer log errors after the extension is reloaded or updated.
+
 ## 1.2.0
 ### Added
 - Add extra Google country domains from Settings, with a permission prompt and no file editing.

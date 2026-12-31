@@ -1,5 +1,5 @@
 (async () => {
-  if (window.__rdLoaded) return;   // never run twice on the same page
+  if (window.__rdLoaded || !chrome.runtime?.id) return;   // never run twice on the same page
   window.__rdLoaded = true;
   const S = { startMin: false, autoHide: true, showCovers: true, showSaveButtons: true, theme: "auto",
     width: 360, maxHeight: 70, ...(await chrome.storage.sync.get(null)) };
@@ -46,7 +46,7 @@
     if (!links.length) return;
     links.forEach(a => a.dataset.rdDone = "1");
     const urls = [...new Set(links.map(a => a.href))];
-    chrome.runtime.sendMessage({ type: "checkSaved", urls }, res => {
+    chrome.runtime.sendMessage({ type: "checkSaved", urls }, res => { void chrome.runtime.lastError;
       if (!res || res.error) return;
       for (const a of links) {
         const b = document.createElement("button");
@@ -58,7 +58,7 @@
           b.textContent = "+ Save to Raindrop";
           b.onclick = ev => {
             ev.preventDefault(); b.disabled = true; b.textContent = "Saving…";
-            chrome.runtime.sendMessage({ type: "save", link: a.href, title: a.querySelector("h3").textContent }, r => {
+            chrome.runtime.sendMessage({ type: "save", link: a.href, title: a.querySelector("h3").textContent }, r => { void chrome.runtime.lastError;
               b.disabled = false;
               if (!r || r.error) { b.textContent = "Save failed, retry"; return; }
               mark(r.item.id);
@@ -75,7 +75,7 @@
     });
   })();
 
-  chrome.runtime.sendMessage({ type: "search", query: q }, res => {
+  chrome.runtime.sendMessage({ type: "search", query: q }, res => { void chrome.runtime.lastError;
     if (!res || (res.items && !res.items.length)) return;
     const panel = document.createElement("div");
     panel.id = "rd-panel";

@@ -103,7 +103,7 @@ The extension uses Manifest V3 and only standard extension features, so it shoul
 | Opera | Extra step | On the extension's details page, turn on **Allow access to search page results**. The settings link to the shortcut page may not open; set the shortcut from Opera's extensions page instead. |
 | Firefox, Safari | Not supported | Different extension systems; see below |
 
-Your token and settings sync with your browser's own sync. Where that isn't available, enter the token on each device.
+Settings sync with your browser's own sync. Your token stays on the device where you entered it, so add it on each device.
 
 ### Porting and forking
 

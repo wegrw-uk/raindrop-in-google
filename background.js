@@ -5,7 +5,11 @@ const API = "https://api.raindrop.io/rest/v1/raindrops/0";
 let CACHE_MS = 5 * 60 * 1000;
 const DEFAULTS = { limit: 5, mode: "smart", cacheMin: 5, saveCollection: -1 };
 async function settings() {
-  const s = { ...DEFAULTS, ...(await chrome.storage.sync.get(null)) };
+  const sync = await chrome.storage.sync.get(null);
+  let { token } = await chrome.storage.local.get("token");
+  if (!token && sync.token) { token = sync.token; await chrome.storage.local.set({ token }); await chrome.storage.sync.remove("token"); }
+  delete sync.token;
+  const s = { ...DEFAULTS, ...sync, token };
   CACHE_MS = Math.max(0, Number(s.cacheMin)) * 60 * 1000;
   return s;
 }
@@ -186,7 +190,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 });
 
 // Clear cached results when settings change (e.g. new token or result count).
-chrome.storage.onChanged.addListener((_c, area) => { if (area === "sync") chrome.storage.session.clear(); });
+chrome.storage.onChanged.addListener((_c, area) => { if (area === "sync" || (area === "local" && _c.token)) chrome.storage.session.clear(); });
 // ---- Extra Google domains added by the user in Settings ----
 const originsFor = d => [`https://www.${d}/*`, `https://${d}/*`];
 async function syncExtraDomains() {

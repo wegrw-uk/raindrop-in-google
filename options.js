@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const DEFAULTS = { token: "", limit: 5, mode: "smart", cacheMin: 5, saveCollection: -1, showSaveButtons: true,
   startMin: false, autoHide: true, showCovers: true, theme: "auto", width: 360, maxHeight: 70 };
 const keys = Object.keys(DEFAULTS);
+const syncKeys = keys.filter(k => k !== "token");
 
 async function loadCollections(token, selected) {
   if (!token) return;
@@ -21,8 +22,9 @@ async function loadCollections(token, selected) {
   } catch (_) {}
 }
 
-chrome.storage.sync.get(null, d => {
-  const s = { ...DEFAULTS, ...d };
+chrome.storage.sync.get(null, async d => {
+  const { token } = await chrome.storage.local.get("token");
+  const s = { ...DEFAULTS, ...d, token: token || d.token || "" };
   for (const k of keys) { const el = $(k); el.type === "checkbox" ? el.checked = !!s[k] : el.value = s[k]; }
   loadCollections(s.token, s.saveCollection);
 });
@@ -56,6 +58,9 @@ $("save").onclick = () => {
   }
   if (Number($("cacheMin").value) === 0) out.cacheMin = 0;
   out.saveCollection = Number(out.saveCollection);
+  const { token } = out; delete out.token;
+  chrome.storage.local.set({ token });
+  chrome.storage.sync.remove("token");
   chrome.storage.sync.set(out, () => { $("status").textContent = "Saved. Refresh Google to apply."; setTimeout(() => $("status").textContent = "", 2500); });
 };
 

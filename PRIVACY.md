@@ -3,7 +3,8 @@
 Raindrop in Google has no server of its own and collects no analytics.
 
 ## What is stored
-- **Your Raindrop token and settings** are stored in Chrome's extension sync storage. Chrome may sync them across your signed-in browsers.
+- **Your Raindrop token** is stored only on this device, in local extension storage. It is never synced.
+- **Your settings** are stored in Chrome's extension sync storage, so Chrome may sync them across your signed-in browsers.
 - **Panel position, size and minimised state** are stored in local extension storage.
 - **Cached search results, saved-link checks and collection names** are kept in session storage, which is cleared when the browser closes.
 
