@@ -63,7 +63,12 @@
             });
           };
         }
-        a.insertAdjacentElement("afterend", b);
+        // Own row at the end of the result, isolated from Google's layout styles.
+        const wrap = document.createElement("div");
+        wrap.className = "rd-save-wrap";
+        wrap.appendChild(b);
+        const root = a.closest(".MjjYud, .g, [data-hveid]") || a.parentElement;
+        root.appendChild(wrap);
       }
     });
   })();
