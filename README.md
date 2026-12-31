@@ -77,10 +77,13 @@ A test token gives full access to your own account only. Keep it private and don
 | Show thumbnails | On | |
 | Theme | Match system | Light or Dark |
 | Default width / max height | 360 px / 70% | |
+| Extra Google domains | None | Add any Google country domain |
 
 ## Supported Google domains
 
-google.com, .co.uk, .ie, .ca, .com.au, .de, .fr, .es, .it and .nl. To add another, extend `content_scripts.matches` in `manifest.json` and reload the extension.
+Built in: google.com, .co.uk, .ie, .ca, .com.au, .de, .fr, .es, .it and .nl.
+
+To add another (for example `google.co.jp`), open the extension's settings, go to **Google domains**, type the domain and click **Add**. Chrome asks you to allow access to that site, and the extension works there as soon as you refresh Google. Click **Remove** to take a domain off the list and withdraw the permission.
 
 ## How it works
 

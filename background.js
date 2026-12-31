@@ -187,3 +187,21 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 
 // Clear cached results when settings change (e.g. new token or result count).
 chrome.storage.onChanged.addListener((_c, area) => { if (area === "sync") chrome.storage.session.clear(); });
+// ---- Extra Google domains added by the user in Settings ----
+const originsFor = d => [`https://www.${d}/*`, `https://${d}/*`];
+async function syncExtraDomains() {
+  const { extraDomains = [] } = await chrome.storage.sync.get("extraDomains");
+  const matches = [];
+  for (const d of extraDomains) {
+    if (await chrome.permissions.contains({ origins: originsFor(d) }))
+      matches.push(`https://www.${d}/search*`, `https://${d}/search*`);
+  }
+  try { await chrome.scripting.unregisterContentScripts({ ids: ["rd-extra"] }); } catch (_) {}
+  if (matches.length) await chrome.scripting.registerContentScripts([{
+    id: "rd-extra", matches, js: ["content.js"], css: ["content.css"], runAt: "document_idle", persistAcrossSessions: true }]);
+}
+chrome.runtime.onInstalled.addListener(syncExtraDomains);
+chrome.runtime.onStartup.addListener(syncExtraDomains);
+chrome.permissions.onAdded.addListener(syncExtraDomains);
+chrome.permissions.onRemoved.addListener(syncExtraDomains);
+chrome.storage.onChanged.addListener((ch, area) => { if (area === "sync" && ch.extraDomains) syncExtraDomains(); });

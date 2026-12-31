@@ -58,3 +58,42 @@ $("save").onclick = () => {
   out.saveCollection = Number(out.saveCollection);
   chrome.storage.sync.set(out, () => { $("status").textContent = "Saved. Refresh Google to apply."; setTimeout(() => $("status").textContent = "", 2500); });
 };
+
+// ---- Extra Google domains ----
+const BUILT_IN = chrome.runtime.getManifest().content_scripts[0].matches.map(u => u.replace(/^https:\/\/www\./, "").replace(/\/search\*$/, ""));
+$("builtIn").textContent = BUILT_IN.join(", ");
+const originsFor = d => [`https://www.${d}/*`, `https://${d}/*`];
+const normalise = s => s.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[\/?#]/)[0];
+const flash = t => { $("status").textContent = t; setTimeout(() => $("status").textContent = "", 2500); };
+
+function renderDomains() {
+  chrome.storage.sync.get({ extraDomains: [] }, ({ extraDomains }) => {
+    const ul = $("extraList"); ul.innerHTML = "";
+    extraDomains.forEach(d => {
+      const li = document.createElement("li");
+      li.textContent = d + " ";
+      const b = document.createElement("button"); b.textContent = "Remove"; b.type = "button";
+      b.onclick = async () => {
+        await chrome.permissions.remove({ origins: originsFor(d) }).catch(() => {});
+        chrome.storage.sync.set({ extraDomains: extraDomains.filter(x => x !== d) }, renderDomains);
+      };
+      li.appendChild(b); ul.appendChild(li);
+    });
+  });
+}
+renderDomains();
+
+$("addDomain").onclick = () => {
+  const d = normalise($("newDomain").value);
+  if (!/^google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(d)) return flash("Enter a Google domain, e.g. google.co.jp");
+  if (BUILT_IN.includes(d)) return flash(d + " is already built in.");
+  // Must be called directly from the click so Chrome shows its permission prompt.
+  chrome.permissions.request({ origins: originsFor(d) }, granted => {
+    if (!granted) return flash("Permission not granted.");
+    chrome.storage.sync.get({ extraDomains: [] }, ({ extraDomains }) => {
+      if (!extraDomains.includes(d)) extraDomains.push(d);
+      chrome.storage.sync.set({ extraDomains }, () => { $("newDomain").value = ""; renderDomains(); flash("Added " + d + ". Refresh Google to use it."); });
+    });
+  });
+};
+$("newDomain").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("addDomain").click(); } });

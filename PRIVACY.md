@@ -18,5 +18,11 @@ Thumbnails load from the image addresses stored in your Raindrop bookmarks.
 
 Nothing is sent to the extension's author or any other third party. Raindrop's handling of your data is covered by the [Raindrop.io privacy policy](https://help.raindrop.io/privacy).
 
+## Permissions
+- `storage`: saves your settings and cache.
+- `scripting`: runs the panel on extra Google domains you add.
+- Access to google.com and the other built-in Google domains, and to api.raindrop.io.
+- Optional: access to each extra Google domain you add, only after you approve it.
+
 ## Removing your data
 Remove the extension from `chrome://extensions` to delete all stored data. You can also revoke the token in [Raindrop Settings → Integrations](https://app.raindrop.io/settings/integrations).

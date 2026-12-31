@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+### Added
+- Add extra Google country domains from Settings, with a permission prompt and no file editing.
+
 ## 1.1.0
 ### Added
 - Expanded settings page:
