@@ -33,7 +33,7 @@ The extension isn't on the Chrome Web Store, so install it unpacked:
 
 1. Download or clone this repository.
    ```
-   git clone https://github.com/<your-username>/raindrop-google-search.git
+   git clone https://github.com/wegrw-uk/raindrop-in-google.git
    ```
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the repository folder.
