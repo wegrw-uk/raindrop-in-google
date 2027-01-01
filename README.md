@@ -159,3 +159,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Ideas and planned improvements are in [R
 ## License
 
 [MIT](LICENSE)
+
+## Development
+
+Parts of the code were written and validated with the assistance of generative AI tools, and reviewed by us before release.
